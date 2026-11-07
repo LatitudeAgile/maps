@@ -5,7 +5,7 @@ A config-driven web map viewer with a tabbed sidebar, built on the
 web components and [Calcite](https://developers.arcgis.com/calcite-design-system/).
 
 > **Status:** early development. The viewer shows a config-driven map with zoom buttons; the
-> sidebar, layers, and widgets are still to come. Planned work is tracked as [OpenSpec](https://github.com/Fission-AI/OpenSpec) changes in
+> sidebar, layers, and components are still to come. Planned work is tracked as [OpenSpec](https://github.com/Fission-AI/OpenSpec) changes in
 > [`openspec/`](openspec/).
 
 ## Requirements
