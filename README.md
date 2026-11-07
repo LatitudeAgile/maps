@@ -4,8 +4,9 @@ A config-driven web map viewer with a tabbed sidebar, built on the
 [ArcGIS Maps SDK for JavaScript](https://developers.arcgis.com/javascript/latest/) 5.x
 web components and [Calcite](https://developers.arcgis.com/calcite-design-system/).
 
-> **Status:** early development. The viewer shows a config-driven map with zoom buttons; the
-> sidebar, layers, and components are still to come. Planned work is tracked as [OpenSpec](https://github.com/Fission-AI/OpenSpec) changes in
+> **Status:** early development. The viewer shows a config-driven map with layers, a Home
+> button, and a collapsible sidebar with a legend. More components (locate, basemap toggle,
+> search, directions) are still to come. Planned work is tracked as [OpenSpec](https://github.com/Fission-AI/OpenSpec) changes in
 > [`openspec/`](openspec/).
 
 ## Requirements
@@ -31,9 +32,13 @@ Before the first `npm run test:e2e`, install the test browser once:
 
 ## Configure
 
-The map's basemap, center, and zoom come from `public/config/viewer.json`, which is copied
-to `dist/config/viewer.json` and can be edited after deployment without rebuilding. Every
-setting is described in [docs/configuration.md](docs/configuration.md).
+The map, its layers, and its components (including sidebar panels) come from
+`public/config/viewer.json`, which is copied to `dist/config/viewer.json` and can be edited
+after deployment without rebuilding. Every setting is described in
+[docs/configuration.md](docs/configuration.md).
+
+The shipped config includes a **sample layer** (a public Esri demo service) so the sidebar's
+Legend has something to show. Replace it with your own layers before deploying.
 
 ## API key
 
