@@ -1,5 +1,5 @@
-// Keeping sketches in the browser (add-print-and-sketch-panels D9): per config name, and
-// preferences per browser. Written against a Storage-like interface, so tests can pass one that throws.
+// Keeping sketches in the browser (add-print-and-sketch-panels D9): per app name (`?app=`), and
+// preferences per browser. Written against a Storage-like interface, and every storage error is caught.
 import Graphic from "@arcgis/core/Graphic.js";
 import type TextSymbol from "@arcgis/core/symbols/TextSymbol.js";
 
