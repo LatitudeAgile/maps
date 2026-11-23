@@ -311,7 +311,8 @@ layer opened, with its layers listed, including groups a component adds after th
 
 ### Requirement: The basemap gallery offers basemaps that work
 A `basemap-gallery` component SHALL show a thumbnail and title for each basemap in its
-`basemaps` option and SHALL switch the map's basemap when one is chosen, marking the current one. `basemaps` SHALL accept the same IDs as `map.basemap`, and legacy IDs with the same
+`basemaps` option and SHALL switch the map's basemap when one is chosen, marking the current one.
+`basemaps` SHALL accept the same IDs as `map.basemap`, and legacy IDs with the same
 warning. It SHALL default to `osm`, `hybrid`, `satellite`, `light`, and `dark`, followed by
 `arcgis/streets`, `arcgis/topographic`, `arcgis/imagery`, `arcgis/light-gray`, and
 `arcgis/dark-gray`.
@@ -619,7 +620,8 @@ expand.
 - **THEN** its expand is open, and any other open expand in its group is closed
 
 ### Requirement: Fullscreen shows the viewer on the whole screen
-A `fullscreen` button SHALL show the whole viewer, sidebar included, fullscreen when pressed, and SHALL return to the normal page when pressed again or on Escape. Its `target` option
+A `fullscreen` button SHALL show the whole viewer, sidebar included, fullscreen when pressed,
+and SHALL return to the normal page when pressed again or on Escape. Its `target` option
 SHALL be `app` (the default) or `map`, which shows only the map. Where the browser has no
 fullscreen support, pressing it SHALL do nothing and report no error.
 
@@ -643,7 +645,8 @@ fullscreen support, pressing it SHALL do nothing and report no error.
 - **THEN** validation fails with an error at `components[0].options.target` that lists `app` and `map`
 
 ### Requirement: The scale bar shows the map scale
-A `scale-bar` component SHALL show a bar for the map's current scale, updated as the map zooms. Its `unit` option SHALL be `imperial` (the default), `metric`, or `dual` for both. Its
+A `scale-bar` component SHALL show a bar for the map's current scale, updated as the map zooms.
+Its `unit` option SHALL be `imperial` (the default), `metric`, or `dual` for both. Its
 `barStyle` option SHALL be `line` (the default) or `ruler`.
 
 #### Scenario: Imperial by default
