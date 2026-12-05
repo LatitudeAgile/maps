@@ -1,8 +1,7 @@
 // The printed map page (Letter, portrait or landscape), shared by the print area on the map
-// (frame.ts) and the PDF (pdf.ts), so the frame always matches what prints (3d-print
-// D2). The page has no header or footer: a centered
-// title above the map; below it the date and the legend on the left, the scale and credits on the
-// right.
+// (frame.ts) and the PDF (pdf.ts), so the frame always matches what prints (3d-print D2). The
+// page has no header or footer: a centered title above the map; below it the date and the legend
+// on the left, the scale and credits on the right.
 
 const PAGE = { width: 8.5, height: 11 }; // inches, portrait
 export const MAP_PAGE_MARGINS = { top: 0.4, bottom: 0.4, left: 0.4, right: 0.4 };
