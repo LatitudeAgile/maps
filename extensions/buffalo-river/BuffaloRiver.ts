@@ -14,6 +14,7 @@ import type { ResourceHandle } from "@arcgis/core/core/Handles.js";
 import type SceneView from "@arcgis/core/views/SceneView.js";
 import type { ClickEvent } from "@arcgis/core/views/input/types.js";
 import { findViewElement, PANEL_CLOSE, requestPanelOpen, type ViewElement } from "viewer";
+import { GaugesPage, STYLE as GAUGES_STYLE } from "./gaugesPage.ts";
 import { RiverLayers } from "./layers.ts";
 import { LevelKey, STYLE as KEY_STYLE } from "./levelKey.ts";
 import { loadReadings, type Reading } from "./levels.ts";
@@ -38,6 +39,7 @@ const STYLE = `
   ${KEY_STYLE}
   ${TRIP_STYLE}
   ${DETAILS_STYLE}
+  ${GAUGES_STYLE}
 `;
 
 /** Wait after the last slider move before redrawing the river (design D4). */
@@ -84,6 +86,8 @@ export class BuffaloRiver extends HTMLElement {
   #home: HTMLCalciteFlowItemElement;
   /** The Trip details page while it's shown. */
   #details: TripDetails | undefined;
+  /** The River gauges page while it's shown. */
+  #gauges: GaugesPage | undefined;
   /** Removes the safety warning while it's shown. */
   #removeWarning: (() => void) | undefined;
 
@@ -115,6 +119,10 @@ export class BuffaloRiver extends HTMLElement {
     this.#levelsBlock.heading = "River levels";
     this.#levelsBlock.description = "Estimated from five USGS river gauges";
     this.#levelsBlock.expanded = true;
+    const gauges = this.#action("chevron-right", "River gauges", () => this.#openGauges());
+    gauges.slot = "actions-end";
+    gauges.scale = "m";
+    this.#levelsBlock.append(gauges);
 
     const reading = document.createElement("div");
     reading.className = "reading";
@@ -181,6 +189,7 @@ export class BuffaloRiver extends HTMLElement {
     this.#generation++;
     this.#removeWarning?.();
     this.#removeWarning = undefined;
+    this.#closeGauges();
     this.#loadAbort?.abort();
     this.#loadAbort = undefined;
     this.#stopPlaying();
@@ -276,17 +285,12 @@ export class BuffaloRiver extends HTMLElement {
    * Apps panel does).
    */
   #openTripDetails(): void {
-    if (this.#trip.length !== 2 || this.#details) return;
+    if (this.#trip.length !== 2 || this.#details || this.#gauges) return;
     const details = new TripDetails();
     this.#details = details;
     details.element.addEventListener("calciteFlowItemBack", () => requestAnimationFrame(() => this.#closeTripDetails()));
     this.#renderTrip();
-    this.#home.selected = false;
-    details.element.selected = true;
-    this.#flow.append(details.element);
-    // The panel keeps its scroll position, which was down at the Trip block: start at the top,
-    // where the page's heading and Back button are.
-    requestAnimationFrame(() => this.#flow.scrollIntoView({ block: "start" }));
+    this.#showPage(details.element);
   }
 
   #closeTripDetails(): void {
@@ -294,6 +298,33 @@ export class BuffaloRiver extends HTMLElement {
     this.#details.element.remove();
     this.#details = undefined;
     this.#home.selected = true;
+  }
+
+  /** Shows River gauges over the panel's home page, as Trip details is shown, and loads it. */
+  #openGauges(): void {
+    if (this.#gauges || this.#details) return;
+    const gauges = new GaugesPage();
+    this.#gauges = gauges;
+    gauges.element.addEventListener("calciteFlowItemBack", () => requestAnimationFrame(() => this.#closeGauges()));
+    this.#showPage(gauges.element);
+    void gauges.load();
+  }
+
+  #closeGauges(): void {
+    if (!this.#gauges) return;
+    this.#gauges.stop();
+    this.#gauges.element.remove();
+    this.#gauges = undefined;
+    this.#home.selected = true;
+  }
+
+  #showPage(page: HTMLCalciteFlowItemElement): void {
+    this.#home.selected = false;
+    page.selected = true;
+    this.#flow.append(page);
+    // The panel keeps its scroll position, which may be well down the home page: start at the
+    // top, where the page's heading and Back button are.
+    requestAnimationFrame(() => this.#flow.scrollIntoView({ block: "start" }));
   }
 
   /** Fetches the readings and draws the river at the newest one. */

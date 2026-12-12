@@ -445,3 +445,52 @@ show no marker.
 - **GIVEN** a trip is selected and the bar shows its marker
 - **WHEN** the user drags the slider to its left end
 - **THEN** the marker stays where it was, matching the Trip block's level at the newest reading
+
+### Requirement: A River gauges page shows each gauge's latest reading
+The River levels block's header SHALL end with a chevron that opens a River gauges page in the
+panel, with Back to return. The page SHALL list the Boxley, Ponca, Pruitt, St. Joe and Harriet
+gauges, upstream first. For each, it SHALL show the gauge's name, linked to its USGS station page;
+its latest gauge height in feet and flow in cubic feet per second, and when they were read; the
+band its flow is in, by that gauge's own ranges; and a bar of that gauge's five bands, in the
+river's band colours, each as wide as its share of the gauge's flows, with a marker at the flow.
+The readings SHALL be fetched from the USGS Water Data API when the page opens and when the user
+presses its Refresh, apart from the river's 48 hours of readings.
+
+#### Scenario: Open the page
+- **GIVEN** the Buffalo River sample app with its panel open
+- **WHEN** the user clicks the chevron at the end of the River levels header
+- **THEN** the River gauges page replaces the panel's home page, showing Boxley, Ponca, Pruitt, St. Joe and Harriet in that order, each with a height in feet, a flow in cfs, an Updated time and a band name
+
+#### Scenario: Same readings as USGS
+- **GIVEN** the River gauges page is open
+- **WHEN** the user follows a gauge's name to its USGS station page
+- **THEN** the station page's latest gauge height and discharge match the page's, to the shown precision
+
+#### Scenario: Bands are the gauge's own
+- **GIVEN** the River gauges page is open
+- **WHEN** the user compares the bars of two gauges
+- **THEN** the bands' widths differ between gauges, each marker sits in the colour of the band named above it, and the colours are the ones the river and the key use
+
+#### Scenario: Back
+- **GIVEN** the River gauges page is open
+- **WHEN** the user presses Back
+- **THEN** the panel's home page shows again, with the River levels block and Trip as they were
+
+#### Scenario: Gauges unreachable
+- **GIVEN** requests to `api.waterdata.usgs.gov` fail
+- **WHEN** the user opens the River gauges page
+- **THEN** the page says gauge readings are unavailable with a Retry button, and Back still returns to the home page
+
+### Requirement: The River gauges page shows the weather at each gauge
+Each gauge on the River gauges page SHALL show the National Weather Service's forecast for the
+current hour at that gauge: an icon for the forecast and the temperature, with the forecast in
+words on hover. A gauge whose weather can't be loaded SHALL show its readings without weather.
+
+#### Scenario: Weather beside each gauge
+- **WHEN** the user opens the River gauges page
+- **THEN** each gauge shows a weather icon and a temperature in degrees, and hovering over them shows the forecast, such as "Sunny, 31°F"
+
+#### Scenario: Weather unavailable
+- **GIVEN** requests to `api.weather.gov` fail
+- **WHEN** the user opens the River gauges page
+- **THEN** each gauge shows its readings and bar with no weather

@@ -5,6 +5,7 @@
 // design D2, D3 and D14.
 import Graphic from "@arcgis/core/Graphic.js";
 import type { ResourceHandle } from "@arcgis/core/core/Handles.js";
+import * as reactiveUtils from "@arcgis/core/core/reactiveUtils.js";
 import Point from "@arcgis/core/geometry/Point.js";
 import Polygon from "@arcgis/core/geometry/Polygon.js";
 import { unionExecuteMany } from "@arcgis/core/geometry/operators/unionOperator.js";
@@ -444,6 +445,18 @@ export class RiverLayers {
       this.river.renderer = NO_LEVEL_RENDERER;
       return;
     }
+    // Edits made while the layer view is still loading its features don't reach the pages it has
+    // already read: those segments keep no level and are drawn grey. So edit once it's loaded.
+    let layerView: FeatureLayerView;
+    try {
+      layerView = (await this.#view.whenLayerView(this.river)) as FeatureLayerView;
+    } catch (error) {
+      // Removed from the map while waiting: there's nothing to colour.
+      if (this.#destroyed) return;
+      throw error;
+    }
+    await reactiveUtils.whenOnce(() => !layerView.updating);
+    if (this.#destroyed) return;
     const { features } = await this.river.queryFeatures({ where: "1=1", outFields: ["ObjectID", "Segment"], returnGeometry: false });
     if (this.#destroyed) return;
     for (const feature of features) feature.attributes.Level = scores[feature.attributes.Segment as number] ?? null;

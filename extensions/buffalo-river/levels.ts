@@ -17,26 +17,26 @@ export const LEVEL_BANDS: readonly LevelBand[] = [
   {
     score: 0,
     label: "Very Low",
-    color: "#5813fc",
+    color: "#000000",
     guidance: "Too low for most floating. Expect to drag your boat across gravel bars and shallow, rocky stretches.",
   },
   {
     score: 250,
     label: "Low",
-    color: "#1cc2fd",
+    color: "#1755ff",
     guidance: "Floatable, but low. Expect some scraping and a few spots where you'll need to hop out and walk your boat.",
   },
   {
     score: 500,
     label: "Moderate",
-    color: "#7dfd94",
+    color: "#40c380",
     guidance: "Ample water for floating. Good conditions for most paddlers and a comfortable, relaxed trip.",
   },
-  { score: 750, label: "High", color: "#f5c926", guidance: "Fast current. Experienced floaters only." },
+  { score: 750, label: "High", color: "#ffc000", guidance: "Fast current. Experienced floaters only." },
   {
     score: 1000,
     label: "Flood",
-    color: "#ff2b18",
+    color: "#ef483f",
     guidance: "Flood stage. The river is dangerous and should be considered closed to floating.",
   },
 ];
@@ -49,12 +49,12 @@ export function bandFor(score: number): LevelBand {
 }
 
 /** A band of discharge, in cubic feet per second, at one gauge. */
-interface DischargeRange {
+export interface DischargeRange {
   min: number;
   max: number;
 }
 
-interface GaugeSite {
+export interface GaugeSite {
   id: string;
   name: string;
   /** [longitude, latitude] */
@@ -63,7 +63,7 @@ interface GaugeSite {
   ranges: [DischargeRange, DischargeRange, DischargeRange, DischargeRange, DischargeRange];
 }
 
-interface Gauge extends GaugeSite {
+export interface Gauge extends GaugeSite {
   /** Meters along the river path from its first vertex to the vertex nearest the gauge. */
   riverMeters: number;
 }
@@ -98,12 +98,16 @@ function locate(site: GaugeSite): Gauge {
   return { ...site, riverMeters: pathMeters[nearest] };
 }
 
+// Boxley's, Ponca's and Harriet's bands are set as gauge heights: Boxley 3.29, 3.78, 6.68 and
+// 9.97 ft, Ponca 3.79, 4.28, 5.57 and 6.36 ft, Harriet 2.90, 4.50, 5.76 and 10.40 ft. They're given
+// here as the discharge at those heights by each gauge's USGS rating of 2026-12-07, so a rating
+// shift can move them a little from those heights. Pruitt's and St. Joe's are brokan.xyz's.
 const GAUGE_SITES: GaugeSite[] = [
-  { id: "USGS-07055646", name: "Boxley", coord: [-93.405, 35.9388888888889], ranges: bands(200, 350, 1500, 6500) },
-  { id: "USGS-07055660", name: "Ponca", coord: [-93.3547222222222, 36.0225], ranges: bands(100, 200, 900, 1600) },
+  { id: "USGS-07055646", name: "Boxley", coord: [-93.405, 35.9388888888889], ranges: bands(165, 290, 2762, 9750) },
+  { id: "USGS-07055660", name: "Ponca", coord: [-93.3547222222222, 36.0225], ranges: bands(78, 181, 887, 1534) },
   { id: "USGS-07055680", name: "Pruitt", coord: [-93.13777777777779, 36.05916666666666], ranges: bands(100, 200, 1000, 2000) },
   { id: "USGS-07056000", name: "St. Joe", coord: [-92.74722222222222, 35.98305555555556], ranges: bands(40, 200, 3000, 8000) },
-  { id: "USGS-07056700", name: "Harriet", coord: [-92.5775, 36.06777777777778], ranges: bands(60, 200, 3000, 9370) },
+  { id: "USGS-07056700", name: "Harriet", coord: [-92.5775, 36.06777777777778], ranges: bands(19, 786, 1938, 8250) },
 ];
 
 /** The five gauges, upstream first. */

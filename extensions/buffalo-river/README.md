@@ -32,7 +32,12 @@ Its sidebar panel has:
   the last 48 hours, and Refresh. Under them, a key to the colours: a bar that blends the five
   bands as the river does, with a marker at the selected trip's level, and **What the colours
   mean** with each band's guidance. If the readings can't be loaded, a notice offers Retry, the
-  river is drawn in grey, the key is hidden, and the rest keeps working.
+  river is drawn in grey, the key is hidden, and the rest keeps working. The chevron at the end
+  of its header opens **River gauges**: each of the five gauges' latest height in feet and flow in
+  cfs, when they were read, the band the flow is in, and a bar of that gauge's own bands with a
+  marker at the flow. Each bar is on a log scale of flow, from a tenth of the gauge's Low threshold
+  to twice its Flood threshold, so its bands are as wide as the gauge's own ranges make them. Each
+  gauge also shows the weather there: the National Weather Service's forecast for the hour.
 - **Trip:** click two access points on the map (the panel opens if it's closed). It shows the put-in and take-out in
   downstream order, the distance, the paddling time at 2.5 mph, and the level at the newest
   reading. **Trip details** adds a date to plan for, daylight and the latest launch, maps of the
@@ -45,7 +50,9 @@ acknowledged. That's kept per app in the browser.
 
 Every 15 minutes, five USGS gauges report discharge, in cubic feet per second: Boxley
 (`USGS-07055646`), Ponca (`USGS-07055660`), Pruitt (`USGS-07055680`), St. Joe (`USGS-07056000`) and
-Harriet (`USGS-07056700`). Each gauge has its own discharge range for each band.
+Harriet (`USGS-07056700`). Each gauge has its own discharge range for each band. Boxley's,
+Ponca's and Harriet's are set in feet of gauge height and turned into discharge with each gauge's
+USGS rating; Pruitt's and St. Joe's come from brokan.xyz/buffalo.
 
 The river path is split into 5,643 segments of about 42.5 m, and each segment's score is worked out from the gauges
 on either side of it. Their discharges and their bands are blended by distance. Above Boxley and
@@ -54,7 +61,11 @@ segment to the next, so there are no jumps at the gauges.
 
 The readings come from the
 [USGS Water Data API](https://api.waterdata.usgs.gov/ogcapi/v1/), with no key. They're fetched
-once when the component starts, and again on Refresh.
+once when the component starts, and again on Refresh. River gauges reads each gauge's newest
+height (`00065`) and discharge (`00060`) from the same API's `latest-continuous` collection, in
+one request, when it opens and on its own Refresh. Its weather comes from the
+[National Weather Service API](https://www.weather.gov/documentation/services-web-api), also with
+no key: each gauge's point is looked up once a session for its hourly forecast.
 
 The access points and points of interest come from brokan.xyz/buffalo. The river path is the
 USGS [National Hydrography Dataset](https://hydro.nationalmap.gov/arcgis/rest/services/nhd/MapServer/6)'s
@@ -113,8 +124,8 @@ on the viewer API, with real data, a service and map interaction.
 | Keep settings per app | `storage.ts` (`appStorageKey`) |
 | Group layers so the layer list shows each one | `layers.ts` (`RiverLayers.poi`, a `GroupLayer`) |
 | Add a live service layer, filtered | `layers.ts` (`gaugeLayer`, `parkLayer`) |
-| Show a second page in the panel | `BuffaloRiver.ts` (`#openTripDetails`), `tripDetails.ts` |
-| Keep model code apart from the UI | `levels.ts`, `trip.ts`, `sun.ts`, `dates.ts`, `geo.ts`, `minimap.ts`: none import the element |
+| Show a second page in the panel | `BuffaloRiver.ts` (`#openTripDetails`, `#openGauges`), `tripDetails.ts`, `gaugesPage.ts` |
+| Keep model code apart from the UI | `levels.ts`, `gauges.ts`, `weather.ts`, `trip.ts`, `sun.ts`, `dates.ts`, `geo.ts`, `minimap.ts`: none import the element |
 
 ## Files
 
@@ -125,9 +136,11 @@ on the viewer API, with real data, a service and map interaction.
 | `BuffaloRiver.ts` | The element: finds the scene, holds the state, builds the panel. |
 | `levelKey.ts` | The River levels block's key to the level colours. |
 | `tripBlock.ts`, `tripDetails.ts` | The panel's Trip block and its Trip details page. |
+| `gaugesPage.ts` | The River gauges page, opened from the River levels block. |
 | `warning.ts` | The one-time safety warning. |
 | `layers.ts`, `poiPopup.ts` | The scene's layers, their symbols and the points-of-interest popup. |
 | `levels.ts` | The gauges, the USGS request, and the level score of each segment. |
+| `gauges.ts`, `weather.ts` | Each gauge's latest USGS reading, its band and bar; the weather at a point. |
 | `trip.ts`, `minimap.ts` | Trip distance, time and points, and the SVG maps of a trip. |
 | `sun.ts`, `dates.ts`, `geo.ts` | Sunrise and sunset (NOAA's equations), calendar days, distances. |
 | `storage.ts` | What's kept per app in the browser. |

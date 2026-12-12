@@ -25,7 +25,7 @@ export const STYLE = `
   .level-key-bar { height: 10px; border-radius: 3px; border: 1px solid var(--calcite-color-border-1); }
   .level-key-marker {
     position: absolute; inset-block: 0; width: 4px; border-radius: 2px;
-    background: var(--calcite-color-text-1); box-shadow: 0 0 0 1.5px var(--calcite-color-foreground-1);
+    background: #fff; box-shadow: 0 0 0 1.5px rgb(0 0 0 / 0.75);
   }
   .level-key-names {
     display: grid; margin-block-start: var(--calcite-spacing-xxs);

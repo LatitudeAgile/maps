@@ -7,6 +7,28 @@ Notable changes to the viewer, newest first. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- A River gauges page in the Buffalo River panel, opened from the chevron in the River levels
+  header: each gauge's latest height and flow, the band its flow is in, a bar of that gauge's own
+  bands with a marker at the flow, and the National Weather Service's forecast there.
+
+### Changed
+
+- The Buffalo River's level colours run from black (Very Low) through blue, green and yellow to
+  red (Flood), on the river, the key, the Trip block and the River gauges page. The markers on the
+  key and the gauge bars are white, so they show on every colour.
+- The Buffalo River's level bands at the Boxley, Ponca and Harriet gauges are set from gauge
+  heights. At Harriet, Low now runs up to about 790 cfs (4.5 ft) and High starts at about
+  1,940 cfs (5.76 ft); at Boxley, High starts at about 2,760 cfs (6.68 ft) and Flood at about
+  9,750 cfs (9.97 ft); at Ponca, Low starts at about 78 cfs (3.79 ft), so it reads Low a little
+  sooner.
+
+### Fixed
+
+- The Buffalo River was sometimes drawn all or partly grey after its levels loaded, when the
+  readings arrived before the scene had finished loading the river.
+
 ## [0.2.0] - 2026-11-26
 
 ### Added
